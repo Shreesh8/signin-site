@@ -25,17 +25,17 @@ const DateSelector = ({ onSubmit }) => {
 
     const pushDay = (days, day, monthOffset = 0, className = '') => {
         const today = new Date()
-        const displayedDate = new Date(
-            currentDate.getFullYear(),
-            currentDate.getMonth() + monthOffset,
-            day
-        )
-
+        const displayedDate = new Date(year, month + monthOffset, day)
         const isToday = displayedDate.toDateString() === today.toDateString()
+
         days.push(
             <td key={`${monthOffset}-${day}`}>
                 <button
-                    className={`day-button ${className} ${day === currentDate.getDate() && monthOffset === 0 ? 'selected' : ''} ${isToday ? 'today' : ''}`}
+                    className={`day-button ${className} ${
+                        day === currentDate.getDate() && monthOffset === 0
+                            ? 'selected'
+                            : ''
+                    } ${isToday ? 'today' : ''}`}
                     onClick={() => onClick(day, monthOffset)}
                 >
                     {day}
@@ -51,24 +51,19 @@ const DateSelector = ({ onSubmit }) => {
         const weeks = []
         let days = []
 
-        // Fill the first row with days from the previous month
         const prevMonthDays = getDaysInMonth(month - 1, year)
         for (let i = firstDay - 1; i >= 0; i--) {
             pushDay(days, prevMonthDays - i, -1, 'other-month')
         }
 
-        // Fill the calendar with days of the current month
         for (let day = 1; day <= daysInMonth; day++) {
             pushDay(days, day)
-
-            // If the week is complete, push it to weeks array and reset days array
             if (days.length === 7) {
                 weeks.push(<tr key={`week-${weeks.length}`}>{days}</tr>)
                 days = []
             }
         }
 
-        // Fill the last row with days from the next month
         let nextMonthDay = 1
         while (days.length < 7) {
             pushDay(days, nextMonthDay++, 1, 'other-month')
@@ -89,6 +84,7 @@ const DateSelector = ({ onSubmit }) => {
             <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12l4.58-4.59z"></path>
         </svg>
     )
+
     const rightArrow = (
         <svg
             width="18"
